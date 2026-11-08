@@ -1,0 +1,10 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 0b1010;
+    float y = 3.14;
+    if (x > 5) {
+        cout << "Mare";
+    }
+    return 0;
+}
