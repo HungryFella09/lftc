@@ -54,7 +54,7 @@ for delim in sorted(DELIMITERS):
 class AFD:
 
   def __init__(self, transitions, start_state, final_states):
-    self.transitions = transitions  # dict: (stare, simbol) -> stare_urmatoare
+    self.transitions = transitions
     self.start_state = start_state
     self.final_states = final_states
 
@@ -95,7 +95,6 @@ def create_identifier_afd():
   return AFD(transitions, "q0", {"q_id"})
 
 
-# 2. AFD pentru Constante intregi
 def create_integer_afd():
   transitions = {}
   oct_digits = set("01234567")
@@ -164,7 +163,7 @@ def create_integer_afd():
   )
 
 
-# 3. AFD pentru Constante Reale
+
 def create_real_afd():
   transitions = {}
   for d in "123456789":
@@ -184,7 +183,6 @@ def create_real_afd():
   return AFD(transitions, "q0", {"q_real"})
 
 
-# Instanțiere automate
 id_afd = create_identifier_afd()
 int_afd = create_integer_afd()
 real_afd = create_real_afd()
@@ -207,14 +205,12 @@ def tokenize_source(source):
       i += 1
       continue
 
-
     if i + 1 < len(source):
       two_char = source[i : i + 2]
       if two_char in OPERATORS:
         tokens.append(("OPERATOR", two_char, line_nr))
         i += 2
         continue
-
 
     real_token = real_afd.get_longest_prefix(source, i)
     int_token = int_afd.get_longest_prefix(source, i)
@@ -237,7 +233,7 @@ def tokenize_source(source):
       i += len(best_val)
       continue
 
-    # 3. String literals (pentru mesaje cout)
+
     if current == '"':
       start = i
       i += 1
@@ -259,7 +255,7 @@ def tokenize_source(source):
       i += 1
       continue
 
-    # 6. Eroare lexicală
+
     tokens.append(("LEXICAL ERROR", current, line_nr))
     i += 1
 
@@ -314,7 +310,10 @@ def main():
     for code, pos in fip:
       fip_file.write(f"{str(code):<10} | {str(pos):<12}\n")
 
-  print("Succes!")
+  print("Succes!\n")
+
+  for idx,el in enumerate(CODURI_ATOMI):
+    print(el,":", idx)
 
 
 if __name__ == "__main__":

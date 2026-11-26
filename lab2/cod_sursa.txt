@@ -2,9 +2,10 @@
 using namespace std;
 int main() {
     int x = 0b1010;
-    float y = 3.14;
+    float y = 3.14^;
     if (x > 5) {
-        cout << "Mare";
+        cout << x;
     }
     return 0;
+
 }

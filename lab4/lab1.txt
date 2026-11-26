@@ -1,0 +1,80 @@
+program = def_librarii fct_main_def instr_compusa
+
+def_librarii = "#" "include" "<" "iostream" ">" "using" "namespace" "std" ";"
+
+fct_main_def = "int" "main" "(" ")"
+
+instr_compusa = "{" lista_instr "}"
+
+lista_instr = instr {instr}
+
+instr = instr_compusa
+      | instr_declaratie
+      | instr_atribuire
+      | instr_if
+      | instr_while
+      | instr_iesire
+      | instr_intrare
+      | "return" expr ";"
+
+instr_declaratie = tip_data lista_identif ";"
+
+tip_data = "int" | "float"
+
+lista_identif = ID [ "=" expr ] | ID [ "=" expr ] "," lista_identif | def_vector | def_vector "," lista_identif
+
+def_vector = ID "[" CONST "]"
+
+instr_atribuire = var "=" expr ";"
+
+expr = var | CONST | expr "+" expr | expr "-" expr | expr "*" expr | expr "/" expr
+
+var = ID | ID "[" ID "]" | ID "[" CONST "]"
+
+instr_if = "if" conditie_compusa instr_compusa
+
+conditie_compusa = "(" conditie ")"
+                 | "(" conditie "&&" conditie_compusa ")"
+                 | "(" conditie "||" conditie_compusa ")"
+
+conditie = expr ">" expr | expr ">=" expr | expr "<" expr | expr "<=" expr | expr "==" expr | expr "!=" expr
+
+instr_while = "while" conditie_compusa instr_compusa
+
+instr_iesire = "cout" "<<" expr ";"
+
+instr_intrare = "cin" ">>" var ";"
+
+cuvant = "\"" { litera | cifra | " " } "\""
+
+ID = litera { litera | cifra }
+
+litera = "a".."z" | "A".."Z"
+
+cifra = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+cifra_nenula = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+cifra_oct = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7"
+
+cifra_bin = "0" | "1"
+
+cifra_hex = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "a" | "b" | "c" | "d" | "e" | "f" | "A" | "B" | "C" | "D" | "E" | "F"
+
+CONST = semn numar
+
+numar = numar_intreg | numar_real
+
+numar_intreg =  "0" [ int_suffix ]
+               | "0" ( "b" | "B" ) cifra_bin { cifra_bin } [ int_suffix ]
+               | "0" ( "x" | "X" ) cifra_hex { cifra_hex } [ int_suffix ]
+               | "0" { cifra_oct } [ int_suffix ]
+               | cifra_nenula { cifra } [ int_suffix ]
+
+int_suffix = ( "u" | "U" ) [ "l" | "L" ] [ "l" | "L" ]
+           | ( "l" | "L" ) [ "l" | "L" ] [ "u" | "U" ]
+
+numar_real = cifra_nenula { cifra } "." cifra { cifra }
+           | "0" "." cifra { cifra }
+
+semn = "+" | "-" | epsilon

@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int x;
+    x = 0b1010;
+    float y;
+    y = 3.14;
+    if (x > 5) {
+        cout << x;
+    }
+
+    a = -a+b
+
+    return 0;
+}

@@ -1,0 +1,19 @@
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 0b1010;
+    float y = 3.14^;
+    if (x > 5) {
+        cout << x;
+    }
+
+    cattimp 
+        x<3
+    executa 
+        x = x + 1;
+    sfcattimp
+
+
+    return 0;
+
+}
