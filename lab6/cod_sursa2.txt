@@ -1,0 +1,11 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, rez;
+    a = 10;
+    b = 4;
+    rez = a + b * 3 - 2;
+    cout << rez;
+    return 0;
+}

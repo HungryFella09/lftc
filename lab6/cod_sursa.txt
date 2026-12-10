@@ -1,0 +1,12 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int x, y, t1, t2;
+    cin >> x;
+    y = 5;
+    t1 = x + y * 2;
+    t2 = t1 - x * y
+    cout << t2;
+    return 0;
+}

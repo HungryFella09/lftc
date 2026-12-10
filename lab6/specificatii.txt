@@ -1,0 +1,39 @@
+program        = def_librarii fct_main_def instr_compusa
+
+def_librarii   = "#" "include" "<" "iostream" ">" "using" "namespace" "std" ";"
+
+fct_main_def   = "int" "main" "(" ")"
+
+instr_compusa  = "{" lista_instr "}"
+
+lista_instr    = instr | lista_instr instr
+
+instr          = instr_declaratie | instr_atribuire | instr_citire | instr_scriere | "return" expr ";"
+
+instr_declaratie = "int" lista_id ";"
+
+lista_id         = ID | lista_id "," ID
+
+instr_atribuire  = ID "=" expr ";"
+
+instr_citire     = "cin" ">>" ID ";"
+
+instr_scriere    = "cout" "<<" ID ";"
+
+expr   = expr "+" termen | expr "-" termen | termen
+
+termen = termen "*" factor | factor
+
+factor = ID | CONST
+
+ID = litera { litera | cifra }
+
+litera = "a".."z" | "A".."Z"
+
+cifra = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+cifra_nenula = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+
+CONST = numar_intreg
+
+numar_intreg =  "0" | cifra_nenula { cifra } 
